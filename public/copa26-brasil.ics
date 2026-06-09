@@ -1,0 +1,50 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Copa do Mundo 2026//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Brasil 2026
+X-WR-TIMEZONE:UTC
+REFRESH-INTERVAL;VALUE=DURATION:P1W
+X-PUBLISHED-TTL:P1W
+BEGIN:VEVENT
+UID:wc26-1@copa2026.app
+SUMMARY:Brasil 🇧🇷 v 🇲🇦 Marrocos
+DTSTART:20260613T220000Z
+DTEND:20260614T000000Z
+LOCATION:MetLife Stadium — Nova York/Nova Jersey
+DESCRIPTION:O Brasil é o único pentacampeão do mundo e o único país a dispu
+ tar todas as Copas da história. O Marrocos fez história em 2022 ao ser o pr
+ imeiro africano a chegar a uma semifinal de Copa. Vini Jr. é a estrela do a
+ taque brasileiro: dribles que humilham marcadores e velocidade para decidir
+  sozinho. Inusitado: o Marrocos virou 'azarão favorito' do mundo árabe e af
+ ricano — torcer contra eles passou a ser quase falta de educação.
+END:VEVENT
+BEGIN:VEVENT
+UID:wc26-2@copa2026.app
+SUMMARY:Brasil 🇧🇷 v 🇭🇹 Haiti
+DTSTART:20260620T010000Z
+DTEND:20260620T030000Z
+LOCATION:Lincoln Financial Field — Filadélfia
+DESCRIPTION:O Brasil\, único pentacampeão\, mede forças com um Haiti que re
+ torna às Copas depois de meio século de espera. Os caribenhos só haviam jog
+ ado o Mundial de 1974\, então cada minuto em campo é histórico para eles. V
+ ini Jr. lidera o ataque brasileiro com dribles desconcertantes e velocidade
+  letal pela esquerda. Curiosidade: Brasil e Haiti já se enfrentaram em 2004
+  no célebre 'Jogo da Paz'\, no Haiti\, que ajudou a desarmar tensões locais
+  — futebol como diplomacia.
+END:VEVENT
+BEGIN:VEVENT
+UID:wc26-3@copa2026.app
+SUMMARY:Escócia 🏴󠁧󠁢󠁳󠁣󠁴󠁿 v 🇧🇷 Brasil
+DTSTART:20260624T220000Z
+DTEND:20260625T000000Z
+LOCATION:Hard Rock Stadium — Miami
+DESCRIPTION:A Escócia\, freguesa da primeira fase em oito Copas\, encara o 
+ único pentacampeão da história. Os escoceses nunca passaram do grupo\, enqu
+ anto o Brasil disputou todas as edições já realizadas. Vini Jr. é a estrela
+  brasileira: dribles humilhantes e velocidade para decidir sozinho. Inusita
+ do: Brasil e Escócia já se enfrentaram em aberturas de Copa\, e os escocese
+ s costumam levar mais torcedores barulhentos do que resultados para casa.
+END:VEVENT
+END:VCALENDAR
