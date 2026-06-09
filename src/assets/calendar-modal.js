@@ -57,7 +57,7 @@ function icsHostedUrl() {
   const { protocol, hostname, port } = window.location
   if (protocol !== "http:" && protocol !== "https:") return null
   const portStr = port ? `:${port}` : ""
-  return `${protocol}//${hostname}${portStr}/copa26.ics`
+  return `${protocol}//${hostname}${portStr}/Copa26.ics`
 }
 
 function addToCalendar(app) {
@@ -104,7 +104,7 @@ function addToCalendar(app) {
 // ── FALLBACK (Web Share API ou blob) ──────────────────────────
 function fallback(app) {
   const blob = new Blob([generateICS()], { type: "text/calendar;charset=utf-8" })
-  const file = new File([blob], "copa26.ics", { type: "text/calendar;charset=utf-8" })
+  const file = new File([blob], "Copa26.ics", { type: "text/calendar;charset=utf-8" })
   let canShare = false
   try { canShare = navigator.canShare?.({ files: [file] }) === true } catch {}
   if (canShare) {
