@@ -17,14 +17,18 @@ body {
 }
 
 .cta-adicionar {
-    background: var(--blue-br);
-    color: var(--white-br);
-    font-weight: var(--txt-normal);
-  }
+  background: var(--blue-br);
+  color: var(--white-br);
+  font-weight: var(--txt-normal);
+}
 
-  .debug {
-    background: #000;
-    color: var(--green-br);
-    @apply mx-6 my-6
+.cta-adicionar span {
+  display: block;
+  font-size: 70%;
+}
 
-  }
+.debug {
+  background: #000;
+  color: var(--green-br);
+  @apply mx-6 my-6;
+}

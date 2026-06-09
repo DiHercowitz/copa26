@@ -1,25 +1,6 @@
 // calendar-modal.js
 
-import EVENTS from "./events.js" 
-
-
-// Depende de: events.js + API Anthropic para tradução
-
-// ── IDIOMAS DISPONÍVEIS ──────────────────────────────────────
-const LANGUAGES = [
-  { code: "pt", flag: "🇧🇷", name: "Português" },
-  { code: "en", flag: "🇺🇸", name: "English" },
-  { code: "es", flag: "🇪🇸", name: "Español" },
-  { code: "fr", flag: "🇫🇷", name: "Français" },
-  { code: "de", flag: "🇩🇪", name: "Deutsch" },
-  { code: "it", flag: "🇮🇹", name: "Italiano" },
-  { code: "nl", flag: "🇳🇱", name: "Nederlands" },
-  { code: "ja", flag: "🇯🇵", name: "日本語" },
-  { code: "ar", flag: "🇸🇦", name: "العربية" },
-  { code: "zh", flag: "🇨🇳", name: "中文" },
-];
-
-// ── APPS DE CALENDÁRIO ───────────────────────────────────────
+// ── APPS ──────────────────────────────────────────────────────
 const CALENDAR_APPS = [
   {
     id:   "google",
@@ -28,7 +9,7 @@ const CALENDAR_APPS = [
     icon: `<svg width="22" height="22" viewBox="0 0 48 48">
       <path fill="#4285F4" d="M24 20v8h11.3c-.5 2.6-2.9 7.6-11.3 7.6-6.8
       0-12.4-5.6-12.4-12.6S17.2 10.4 24 10.4c3.9 0 6.5 1.6 8
-      3l5.4-5.2C34.2 5.1 29.5 3 24 3 12.4 3 3 12.4 3 24s9.4 21 21
+      3l5.4-5.2C34.2 5.1 29.5 3 24 3 12.4 3 12.4 12.4 3 24s9.4 21 21
       21c12.1 0 20.1-8.5 20.1-20.5 0-1.4-.1-2.4-.3-3.5H24z"/>
     </svg>`,
   },
@@ -61,452 +42,275 @@ const CALENDAR_APPS = [
   {
     id:   "ics",
     name: "Outro app",
-    desc: "Baixar arquivo .ics",
+    desc: "Abrir arquivo .ics",
     icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"
       stroke="currentColor" stroke-width="1.5">
       <path d="M12 3v13m0 0l-4-4m4 4l4-4"/>
       <path d="M3 17v2a2 2 0 002 2h14a2 2 0 002-2v-2"/>
     </svg>`,
   },
-];
+]
 
-// ── ESTADO ────────────────────────────────────────────────────
-let modalState = {
-  step:     1,        // 1 = idioma, 2 = app
-  langCode: "pt",
-  app:      null,
-  translatedEvents: null,
-};
-
-// ── TRADUÇÃO VIA CLAUDE API ───────────────────────────────────
-async function translateEvents(events, targetLang) {
-  if (targetLang === "pt") return events; // já é português, sem custo
-
-  // Monta payload com só os textos que precisam de tradução
-  const payload = events.map(ev => ({
-    id:    ev.id,
-    title: `${ev.emoji1} ${ev.team1} x ${ev.emoji2} ${ev.team2}`,
-    venue: ev.venue,
-    notes: ev.notes,
-  }));
-
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model:      "claude-sonnet-4-20250514",
-      max_tokens: 1000,
-      system: `You are a translator. Translate the fields "venue" and "notes"
-               of each event JSON to language code "${targetLang}".
-               Keep team names, emoji and the "title" field exactly as-is.
-               Return ONLY a valid JSON array, no markdown, no explanation.`,
-      messages: [{
-        role:    "user",
-        content: JSON.stringify(payload),
-      }],
-    }),
-  });
-
-  const data  = await res.json();
-  const raw   = data.content?.[0]?.text ?? "[]";
-  const clean = raw.replace(/```json|```/g, "").trim();
-  const translated = JSON.parse(clean);
-
-  // Mescla os textos traduzidos de volta nos eventos originais
-  return events.map(ev => {
-    const tr = translated.find(t => t.id === ev.id) ?? {};
-    return {
-      ...ev,
-      titleFormatted: tr.title ?? `${ev.emoji1} ${ev.team1} x ${ev.emoji2} ${ev.team2}`,
-      venue:          tr.venue ?? ev.venue,
-      notes:          tr.notes ?? ev.notes,
-    };
-  });
+// ── WEBCAL / SUBSCRIBE ────────────────────────────────────────
+// Retorna a URL base do ICS hospedado neste mesmo servidor.
+function icsHostedUrl() {
+  const { protocol, hostname, port } = window.location
+  if (protocol !== "http:" && protocol !== "https:") return null
+  const portStr = port ? `:${port}` : ""
+  return `${protocol}//${hostname}${portStr}/copa26.ics`
 }
 
-// ── GERAÇÃO DE URLs / .ICS ────────────────────────────────────
-function toGCalDate(isoString) {
-  // "2026-06-13T22:00:00Z" → "20260613T220000Z"
-  return isoString.replace(/[-:]/g, "").replace(".000", "");
+function addToCalendar(app) {
+  const hostedUrl = icsHostedUrl()
+
+  // ── Google Calendar ────────────────────────────────────────
+  if (app === "google") {
+    if (hostedUrl) {
+      const webcal = hostedUrl.replace(/^https?:/, "webcal:")
+      window.open(
+        `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}`,
+        "_blank"
+      )
+    } else {
+      fallback(app)
+    }
+    return
+  }
+
+  // ── Outlook ────────────────────────────────────────────────
+  if (app === "outlook") {
+    if (hostedUrl) {
+      window.open(
+        `https://outlook.live.com/owa/?path=/calendar/action/compose&rru=addsubscription&url=${encodeURIComponent(hostedUrl)}`,
+        "_blank"
+      )
+    } else {
+      fallback(app)
+    }
+    return
+  }
+
+  // ── Apple Calendar + genérico (webcal://) ──────────────────
+  if (hostedUrl) {
+    // webcal:// abre o Calendar diretamente sem download
+    window.location.href = hostedUrl.replace(/^https?:/, "webcal:")
+    return
+  }
+
+  // ── Fallback: Web Share API → blob URL ─────────────────────
+  fallback(app)
 }
 
-function buildGoogleURL(ev) {
-  const title = ev.titleFormatted
-    ?? `${ev.emoji1} ${ev.team1} x ${ev.emoji2} ${ev.team2}`;
-  return (
-    "https://calendar.google.com/calendar/render?action=TEMPLATE"
-    + `&text=${encodeURIComponent(title)}`
-    + `&dates=${toGCalDate(ev.inicio)}/${toGCalDate(ev.fim)}`
-    + `&details=${encodeURIComponent(ev.notes ?? "")}`
-    + `&location=${encodeURIComponent(ev.venue ?? "")}`
-  );
+// ── FALLBACK (Web Share API ou blob) ──────────────────────────
+function fallback(app) {
+  const blob = new Blob([generateICS()], { type: "text/calendar;charset=utf-8" })
+  const file = new File([blob], "copa26.ics", { type: "text/calendar;charset=utf-8" })
+  let canShare = false
+  try { canShare = navigator.canShare?.({ files: [file] }) === true } catch {}
+  if (canShare) {
+    navigator.share({ files: [file], title: "Copa do Mundo 2026" })
+      .catch(err => { if (err.name !== "AbortError") openBlob(blob, app) })
+    return
+  }
+  openBlob(blob, app)
 }
 
-function buildOutlookURL(ev) {
-  const title = ev.titleFormatted
-    ?? `${ev.emoji1} ${ev.team1} x ${ev.emoji2} ${ev.team2}`;
-  return (
-    "https://outlook.live.com/calendar/0/deeplink/compose"
-    + "?path=/calendar/action/compose&rru=addevent"
-    + `&subject=${encodeURIComponent(title)}`
-    + `&startdt=${ev.inicio}`
-    + `&enddt=${ev.fim}`
-    + `&body=${encodeURIComponent(ev.notes ?? "")}`
-    + `&location=${encodeURIComponent(ev.venue ?? "")}`
-  );
+function openBlob(blob, app) {
+  const url = URL.createObjectURL(blob)
+  const a   = Object.assign(document.createElement("a"), { href: url })
+  document.body.appendChild(a)
+  a.click()
+  document.body.removeChild(a)
+  setTimeout(() => URL.revokeObjectURL(url), 10_000)
+  if (app === "google") {
+    setTimeout(
+      () => window.open("https://calendar.google.com/calendar/r/settings/import", "_blank"),
+      400
+    )
+  }
 }
 
-function generateICS(events) {
+// ── ICS (gerado em memória p/ fallback) ───────────────────────
+import scheduleData from "./lib/wc26schedule.json"
+
+function addHours(iso, h) {
+  return new Date(new Date(iso).getTime() + h * 3_600_000).toISOString()
+}
+function toICSDate(iso) {
+  return iso.replace(/[-:]/g, "").replace(/\.\d{3}/, "")
+}
+function escapeICS(str) {
+  return (str ?? "")
+    .replace(/\\/g, "\\\\")
+    .replace(/;/g, "\\;")
+    .replace(/,/g, "\\,")
+    .replace(/\n/g, "\\n")
+}
+function foldICS(line) {
+  if (line.length <= 75) return line
+  let out = ""
+  while (line.length > 75) { out += line.slice(0, 75) + "\r\n "; line = line.slice(75) }
+  return out + line
+}
+
+function generateICS() {
   const lines = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Copa 2026//PT",
-    "CALSCALE:GREGORIAN",
-    "METHOD:PUBLISH",
-  ];
-
-  events.forEach(ev => {
-    const title = ev.titleFormatted
-      ?? `${ev.emoji1} ${ev.team1} x ${ev.emoji2} ${ev.team2}`;
+    "BEGIN:VCALENDAR", "VERSION:2.0",
+    "PRODID:-//Copa do Mundo 2026//PT",
+    "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "X-WR-CALNAME:Copa26", "X-WR-TIMEZONE:UTC",
+  ]
+  for (const [i, j] of scheduleData.jogos.entries()) {
+    const inicio = j.DataHora
+    const fim    = addHours(inicio, 2)
     lines.push(
       "BEGIN:VEVENT",
-      `UID:${ev.id}@copa2026.app`,
-      `SUMMARY:${title}`,
-      `DTSTART:${toGCalDate(ev.inicio)}`,
-      `DTEND:${toGCalDate(ev.fim)}`,
-      `LOCATION:${ev.venue ?? ""}`,
-      `DESCRIPTION:${(ev.notes ?? "").replace(/\n/g, "\\n")}`,
+      foldICS(`UID:wc26-${i + 1}@copa2026.app`),
+      foldICS(`SUMMARY:${escapeICS(j.Titulo)}`),
+      foldICS(`DTSTART:${toICSDate(inicio)}`),
+      foldICS(`DTEND:${toICSDate(fim)}`),
+      foldICS(`LOCATION:${escapeICS(j.Estadio)}`),
+      foldICS(`DESCRIPTION:${escapeICS(j.Descricao)}`),
       "END:VEVENT"
-    );
-  });
-
-  lines.push("END:VCALENDAR");
-  return lines.join("\r\n");
-}
-
-function downloadICS(events, filename = "copa2026.ics") {
-  const blob = new Blob([generateICS(events)], { type: "text/calendar" });
-  const url  = URL.createObjectURL(blob);
-  const a    = Object.assign(document.createElement("a"), {
-    href: url, download: filename,
-  });
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function addToApp(app, events) {
-  if (app === "google") {
-    events.forEach((ev, i) => {
-      setTimeout(() => window.open(buildGoogleURL(ev), "_blank"), i * 600);
-    });
-    return;
+    )
   }
-  if (app === "outlook") {
-    events.forEach((ev, i) => {
-      setTimeout(() => window.open(buildOutlookURL(ev), "_blank"), i * 600);
-    });
-    return;
-  }
-  // apple ou ics → .ics file
-  downloadICS(events);
+  lines.push("END:VCALENDAR")
+  return lines.join("\r\n")
 }
 
-// ── MODAL HTML ────────────────────────────────────────────────
+// ── ESTILOS ───────────────────────────────────────────────────
 function injectModalStyles() {
-  if (document.getElementById("cal-modal-styles")) return;
-  const style = document.createElement("style");
-  style.id = "cal-modal-styles";
+  if (document.getElementById("cal-modal-styles")) return
+  const style = document.createElement("style")
+  style.id = "cal-modal-styles"
   style.textContent = `
     .cal-overlay {
-      position: fixed; inset: 0; z-index: 9999;
-      background: rgba(0,0,0,0.55);
-      display: flex; align-items: center; justify-content: center;
-      padding: 16px;
-      animation: cal-fade-in 0.15s ease;
+      position:fixed; inset:0; z-index:9999;
+      background:rgba(0,0,0,0.55);
+      display:flex; align-items:center; justify-content:center;
+      padding:16px; animation:cal-fade-in 0.15s ease;
     }
-    @keyframes cal-fade-in {
-      from { opacity: 0; } to { opacity: 1; }
-    }
+    @keyframes cal-fade-in { from{opacity:0} to{opacity:1} }
     .cal-modal {
-      background: #fff; color: #111;
-      border-radius: 20px;
-      padding: 28px 24px 24px;
-      width: 100%; max-width: 420px;
-      box-shadow: 0 24px 64px rgba(0,0,0,0.25);
-      animation: cal-slide-up 0.2s ease;
+      background:#fff; color:#111; border-radius:20px;
+      padding:28px 24px 24px; width:100%; max-width:420px;
+      box-shadow:0 24px 64px rgba(0,0,0,.25);
+      animation:cal-slide-up 0.2s ease; position:relative;
     }
     @keyframes cal-slide-up {
-      from { transform: translateY(16px); opacity: 0; }
-      to   { transform: translateY(0);    opacity: 1; }
+      from{transform:translateY(16px);opacity:0}
+      to{transform:translateY(0);opacity:1}
     }
-    .cal-modal h2 {
-      font-size: 18px; font-weight: 700;
-      margin: 0 0 4px; color: #111;
-    }
-    .cal-modal .cal-subtitle {
-      font-size: 13px; color: #666; margin: 0 0 20px;
-    }
-    .cal-lang-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-      gap: 8px; margin-bottom: 20px;
-    }
-    .cal-lang-btn {
-      display: flex; flex-direction: column;
-      align-items: center; gap: 4px;
-      padding: 10px 6px;
-      border: 1.5px solid #e5e7eb;
-      border-radius: 10px;
-      background: #fff; cursor: pointer;
-      font-size: 12px; color: #333;
-      transition: border-color 0.12s, background 0.12s;
-    }
-    .cal-lang-btn:hover { background: #f5f5f5; }
-    .cal-lang-btn.selected {
-      border-color: #2563eb;
-      background: #eff6ff;
-      color: #1d4ed8;
-      font-weight: 600;
-    }
-    .cal-lang-flag { font-size: 22px; line-height: 1; }
+    .cal-modal h2 { font-size:18px; font-weight:700; margin:0 0 4px; color:#111; }
+    .cal-modal .cal-subtitle { font-size:13px; color:#666; margin:0 0 20px; }
     .cal-app-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px; margin-bottom: 20px;
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:10px; margin-bottom:16px;
     }
     .cal-app-btn {
-      display: flex; align-items: center; gap: 12px;
-      padding: 14px; border: 1.5px solid #e5e7eb;
-      border-radius: 12px; background: #fff;
-      cursor: pointer; text-align: left;
-      transition: border-color 0.12s, background 0.12s;
+      display:flex; align-items:center; gap:12px;
+      padding:14px; border:1.5px solid #e5e7eb; border-radius:12px;
+      background:#fff; cursor:pointer; text-align:left;
+      transition:border-color .12s,background .12s,transform .1s;
     }
-    .cal-app-btn:hover { background: #f9f9f9; }
+    .cal-app-btn:hover  { background:#f9f9f9; transform:scale(1.02); }
+    .cal-app-btn:active { transform:scale(0.98); }
     .cal-app-btn.selected {
-      border-color: #2563eb; background: #eff6ff;
+      border-color:#2563eb; background:#eff6ff; outline:none;
     }
     .cal-app-icon {
-      width: 38px; height: 38px; border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      background: #f3f4f6; flex-shrink: 0;
+      width:38px; height:38px; border-radius:8px;
+      display:flex; align-items:center; justify-content:center;
+      background:#f3f4f6; flex-shrink:0;
     }
-    .cal-app-name  { font-size: 13px; font-weight: 600; color: #111; }
-    .cal-app-desc  { font-size: 11px; color: #888; margin-top: 1px; }
-    .cal-footer {
-      display: flex; gap: 10px; align-items: center;
+    .cal-app-name { font-size:13px; font-weight:600; color:#111; }
+    .cal-app-desc { font-size:11px; color:#888; margin-top:1px; }
+    .cal-confirm-btn {
+      width:100%; padding:15px; border:none; border-radius:12px;
+      background:#2563eb; color:#fff; font-size:15px; font-weight:700;
+      cursor:pointer; transition:background .15s, transform .1s;
+      display:none;
     }
-    .cal-btn-back {
-      flex-shrink: 0; padding: 12px 16px;
-      border: 1.5px solid #e5e7eb; border-radius: 10px;
-      background: #fff; cursor: pointer; font-size: 13px;
-      color: #666; font-weight: 500;
-      transition: background 0.12s;
-    }
-    .cal-btn-back:hover { background: #f5f5f5; }
-    .cal-btn-primary {
-      flex: 1; padding: 13px;
-      background: #2563eb; color: #fff;
-      border: none; border-radius: 10px;
-      font-size: 14px; font-weight: 600;
-      cursor: pointer;
-      transition: background 0.12s, opacity 0.12s;
-    }
-    .cal-btn-primary:hover { background: #1d4ed8; }
-    .cal-btn-primary:disabled {
-      opacity: 0.4; cursor: not-allowed;
-    }
-    .cal-btn-primary.loading {
-      opacity: 0.7; cursor: wait;
-    }
-    .cal-steps {
-      display: flex; gap: 6px;
-      justify-content: center; margin-bottom: 20px;
-    }
-    .cal-step-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: #e5e7eb; transition: background 0.2s;
-    }
-    .cal-step-dot.active { background: #2563eb; }
+    .cal-confirm-btn:hover  { background:#1d4ed8; }
+    .cal-confirm-btn:active { transform:scale(0.98); }
+    .cal-confirm-btn.visible { display:block; animation:cal-fade-in 0.15s ease; }
     .cal-close {
-      position: absolute; top: 16px; right: 16px;
-      width: 30px; height: 30px; border-radius: 50%;
-      border: none; background: #f3f4f6;
-      cursor: pointer; font-size: 16px; color: #666;
-      display: flex; align-items: center; justify-content: center;
+      position:absolute; top:16px; right:16px;
+      width:30px; height:30px; border-radius:50%;
+      border:none; background:#f3f4f6; cursor:pointer;
+      font-size:16px; color:#666;
+      display:flex; align-items:center; justify-content:center;
     }
-    .cal-close:hover { background: #e5e7eb; }
-    .cal-modal { position: relative; }
-  `;
-  document.head.appendChild(style);
+    .cal-close:hover { background:#e5e7eb; }
+  `
+  document.head.appendChild(style)
 }
 
-function renderStep1() {
-  return `
-    <h2>Em qual idioma?</h2>
-    <p class="cal-subtitle">
-      Os eventos serão traduzidos antes de salvar.
-    </p>
-    <div class="cal-steps">
-      <div class="cal-step-dot active"></div>
-      <div class="cal-step-dot"></div>
-    </div>
-    <div class="cal-lang-grid">
-      ${LANGUAGES.map(l => `
-        <button
-          class="cal-lang-btn ${l.code === modalState.langCode ? "selected" : ""}"
-          data-code="${l.code}"
-          onclick="calSelectLang('${l.code}', this)"
-        >
-          <span class="cal-lang-flag">${l.flag}</span>
-          <span>${l.name}</span>
-        </button>
-      `).join("")}
-    </div>
-    <div class="cal-footer">
-      <button class="cal-btn-primary" onclick="calGoStep2()">
-        Continuar →
-      </button>
-    </div>
-  `;
-}
-
-function renderStep2() {
-  return `
+// ── RENDER ────────────────────────────────────────────────────
+function renderModal() {
+  const content = document.querySelector("#cal-overlay .cal-modal-content")
+  if (!content) return
+  content.innerHTML = `
     <h2>Onde adicionar?</h2>
-    <p class="cal-subtitle">Escolha seu app de calendário.</p>
-    <div class="cal-steps">
-      <div class="cal-step-dot"></div>
-      <div class="cal-step-dot active"></div>
-    </div>
+    <p class="cal-subtitle">Selecione o app e toque em Adicionar.</p>
     <div class="cal-app-grid">
       ${CALENDAR_APPS.map(app => `
-        <button
-          class="cal-app-btn ${modalState.app === app.id ? "selected" : ""}"
-          data-app="${app.id}"
-          onclick="calSelectApp('${app.id}', this)"
-        >
+        <button class="cal-app-btn" data-app="${app.id}" onclick="calPickApp('${app.id}',this)">
           <div class="cal-app-icon">${app.icon}</div>
           <div>
             <div class="cal-app-name">${app.name}</div>
             <div class="cal-app-desc">${app.desc}</div>
           </div>
-        </button>
-      `).join("")}
+        </button>`).join("")}
     </div>
-    <div class="cal-footer">
-      <button class="cal-btn-back" onclick="calGoStep1()">← Voltar</button>
-      <button
-        class="cal-btn-primary"
-        id="cal-confirm-btn"
-        onclick="calConfirm()"
-        ${modalState.app ? "" : "disabled"}
-      >
-        Adicionar eventos
-      </button>
-    </div>
-  `;
+    <button id="cal-confirm-btn" class="cal-confirm-btn" onclick="calConfirm()">
+      Adicionar 72 jogos na agenda
+    </button>
+  `
 }
 
-function renderModal() {
-  const overlay = document.getElementById("cal-overlay");
-  const content = overlay.querySelector(".cal-modal-content");
-  content.innerHTML =
-    modalState.step === 1 ? renderStep1() : renderStep2();
-}
+// ── HANDLERS GLOBAIS ──────────────────────────────────────────
+window.calPickApp = function(app, el) {
+  document.querySelectorAll(".cal-app-btn").forEach(b => b.classList.remove("selected"))
+  el.classList.add("selected")
 
-// ── FUNÇÕES GLOBAIS (chamadas pelo onclick inline) ─────────────
-window.calSelectLang = function(code, el) {
-  modalState.langCode = code;
-  document.querySelectorAll(".cal-lang-btn")
-    .forEach(b => b.classList.remove("selected"));
-  el.classList.add("selected");
-};
-
-window.calSelectApp = function(app, el) {
-  modalState.app = app;
-  document.querySelectorAll(".cal-app-btn")
-    .forEach(b => b.classList.remove("selected"));
-  el.classList.add("selected");
-  const btn = document.getElementById("cal-confirm-btn");
-  if (btn) btn.disabled = false;
-};
-
-window.calGoStep2 = function() {
-  modalState.step = 2;
-  renderModal();
-};
-
-window.calGoStep1 = function() {
-  modalState.step = 1;
-  renderModal();
-};
-
-window.calConfirm = async function() {
-  if (!modalState.app) return;
-
-  const btn = document.getElementById("cal-confirm-btn");
-  btn.disabled  = true;
-  btn.textContent = "Traduzindo...";
-  btn.classList.add("loading");
-
-  try {
-    // 1. Traduz os eventos para o idioma escolhido
-    const translated = await translateEvents(EVENTS, modalState.langCode);
-    modalState.translatedEvents = translated;
-
-    btn.textContent = "Adicionando...";
-
-    // 2. Adiciona no app escolhido
-    addToApp(modalState.app, translated);
-
-    // 3. Fecha o modal
-    closeCalModal();
-
-  } catch (err) {
-    console.error("Erro ao traduzir/adicionar:", err);
-    btn.textContent  = "Erro — tente novamente";
-    btn.disabled     = false;
-    btn.classList.remove("loading");
+  const btn = document.getElementById("cal-confirm-btn")
+  if (btn) {
+    btn.setAttribute("data-app", app)
+    btn.classList.add("visible")
   }
-};
+}
+
+window.calConfirm = function() {
+  const btn = document.getElementById("cal-confirm-btn")
+  const app = btn?.getAttribute("data-app")
+  if (!app) return
+
+  btn.textContent = "Adicionando…"
+  btn.disabled = true
+
+  addToCalendar(app)
+  setTimeout(closeCalModal, 800)
+}
 
 window.closeCalModal = function() {
-  const overlay = document.getElementById("cal-overlay");
-  if (overlay) overlay.remove();
-};
+  document.getElementById("cal-overlay")?.remove()
+}
 
-// ── FUNÇÃO PRINCIPAL — chame esta no botão ────────────────────
-function openCalendarModal() {
-  injectModalStyles();
+// ── OPEN ──────────────────────────────────────────────────────
+export function openCalendarModal() {
+  injectModalStyles()
 
-  // Reset estado
-  modalState = { step: 1, langCode: "pt", app: null, translatedEvents: null };
-
-  // Cria o overlay
-  const overlay = document.createElement("div");
-  overlay.id        = "cal-overlay";
-  overlay.className = "cal-overlay";
+  const overlay = document.createElement("div")
+  overlay.id        = "cal-overlay"
+  overlay.className = "cal-overlay"
   overlay.innerHTML = `
     <div class="cal-modal">
       <button class="cal-close" onclick="closeCalModal()">✕</button>
       <div class="cal-modal-content"></div>
     </div>
-  `;
-
-  // Fecha ao clicar fora
-  overlay.addEventListener("click", e => {
-    if (e.target === overlay) closeCalModal();
-  });
-
-  document.body.appendChild(overlay);
-  renderModal();
+  `
+  overlay.addEventListener("click", e => { if (e.target === overlay) closeCalModal() })
+  document.body.appendChild(overlay)
+  renderModal()
 }
-
-// ── BIND NO BOTÃO ─────────────────────────────────────────────
-document.addEventListener("DOMContentLoaded", () => {
-  const ctaBtn = document.querySelector(".cta-adicionar");
-  if (ctaBtn) ctaBtn.addEventListener("click", openCalendarModal);
-});
-
-
-export { openCalendarModal }
