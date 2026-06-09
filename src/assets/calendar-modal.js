@@ -52,16 +52,21 @@ const CALENDAR_APPS = [
 ]
 
 // ── WEBCAL / SUBSCRIBE ────────────────────────────────────────
-// Retorna a URL base do ICS hospedado neste mesmo servidor.
-function icsHostedUrl() {
+function icsHostedUrl(brasil) {
   const { protocol, hostname, port } = window.location
   if (protocol !== "http:" && protocol !== "https:") return null
   const portStr = port ? `:${port}` : ""
-  return `${protocol}//${hostname}${portStr}/Copa26.ics`
+  const file = brasil ? "copa26-brasil.ics" : "copa26.ics"
+  return `${protocol}//${hostname}${portStr}/${file}`
+}
+
+function selectedCountries() {
+  return document.querySelector('input[name="countries"]:checked')?.value ?? "all"
 }
 
 function addToCalendar(app) {
-  const hostedUrl = icsHostedUrl()
+  const brasil    = selectedCountries() === "br"
+  const hostedUrl = icsHostedUrl(brasil)
 
   // ── Google Calendar ────────────────────────────────────────
   if (app === "google") {
@@ -103,8 +108,10 @@ function addToCalendar(app) {
 
 // ── FALLBACK (Web Share API ou blob) ──────────────────────────
 function fallback(app) {
-  const blob = new Blob([generateICS()], { type: "text/calendar;charset=utf-8" })
-  const file = new File([blob], "Copa26.ics", { type: "text/calendar;charset=utf-8" })
+  const brasil = selectedCountries() === "br"
+  const blob = new Blob([generateICS(brasil)], { type: "text/calendar;charset=utf-8" })
+  const name = brasil ? "Copa26-Brasil.ics" : "Copa26.ics"
+  const file = new File([blob], name, { type: "text/calendar;charset=utf-8" })
   let canShare = false
   try { canShare = navigator.canShare?.({ files: [file] }) === true } catch {}
   if (canShare) {
@@ -153,14 +160,18 @@ function foldICS(line) {
   return out + line
 }
 
-function generateICS() {
+function generateICS(brasil = false) {
+  const calName = brasil ? "Brasil 2026" : "Copa26"
+  const jogos   = brasil
+    ? scheduleData.jogos.filter(j => j.Pais1.includes("Brasil") || j.Pais2.includes("Brasil"))
+    : scheduleData.jogos
   const lines = [
     "BEGIN:VCALENDAR", "VERSION:2.0",
     "PRODID:-//Copa do Mundo 2026//PT",
     "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-    "X-WR-CALNAME:Copa26", "X-WR-TIMEZONE:UTC",
+    `X-WR-CALNAME:${calName}`, "X-WR-TIMEZONE:UTC",
   ]
-  for (const [i, j] of scheduleData.jogos.entries()) {
+  for (const [i, j] of jogos.entries()) {
     const inicio = j.DataHora
     const fim    = addHours(inicio, 2)
     lines.push(
@@ -264,12 +275,19 @@ function renderModal() {
         </button>`).join("")}
     </div>
     <button id="cal-confirm-btn" class="cal-confirm-btn" onclick="calConfirm()">
-      Adicionar 72 jogos na agenda
+      Adicionar jogos na agenda
     </button>
   `
 }
 
 // ── HANDLERS GLOBAIS ──────────────────────────────────────────
+function calUpdateConfirmLabel() {
+  const btn = document.getElementById("cal-confirm-btn")
+  if (!btn || !btn.classList.contains("visible")) return
+  const brasil = selectedCountries() === "br"
+  btn.textContent = brasil ? "Adicionar 3 jogos do Brasil" : "Adicionar 72 jogos na agenda"
+}
+
 window.calPickApp = function(app, el) {
   document.querySelectorAll(".cal-app-btn").forEach(b => b.classList.remove("selected"))
   el.classList.add("selected")
@@ -278,6 +296,7 @@ window.calPickApp = function(app, el) {
   if (btn) {
     btn.setAttribute("data-app", app)
     btn.classList.add("visible")
+    calUpdateConfirmLabel()
   }
 }
 

@@ -27,41 +27,40 @@ function foldICS(line) {
   return out + line
 }
 
-const events = data.jogos.map((j, i) => ({
-  id:       `wc26-${i + 1}`,
-  titulo:   j.Titulo,
-  inicio:   j.DataHora,
-  fim:      addHours(j.DataHora, 2),
-  estadio:  j.Estadio,
-  descricao: j.Descricao,
-}))
-
-const lines = [
-  'BEGIN:VCALENDAR',
-  'VERSION:2.0',
-  'PRODID:-//Copa do Mundo 2026//PT',
-  'CALSCALE:GREGORIAN',
-  'METHOD:PUBLISH',
-  'X-WR-CALNAME:Copa26',
-  'X-WR-TIMEZONE:UTC',
-  'REFRESH-INTERVAL;VALUE=DURATION:P1W',
-  'X-PUBLISHED-TTL:P1W',
-]
-
-for (const ev of events) {
-  lines.push(
-    'BEGIN:VEVENT',
-    foldICS(`UID:${ev.id}@copa2026.app`),
-    foldICS(`SUMMARY:${escapeICS(ev.titulo)}`),
-    foldICS(`DTSTART:${toICSDate(ev.inicio)}`),
-    foldICS(`DTEND:${toICSDate(ev.fim)}`),
-    foldICS(`LOCATION:${escapeICS(ev.estadio)}`),
-    foldICS(`DESCRIPTION:${escapeICS(ev.descricao)}`),
-    'END:VEVENT'
-  )
+function buildICS(jogos, calName) {
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Copa do Mundo 2026//PT',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    `X-WR-CALNAME:${calName}`,
+    'X-WR-TIMEZONE:UTC',
+    'REFRESH-INTERVAL;VALUE=DURATION:P1W',
+    'X-PUBLISHED-TTL:P1W',
+  ]
+  for (const [i, j] of jogos.entries()) {
+    lines.push(
+      'BEGIN:VEVENT',
+      foldICS(`UID:wc26-${i + 1}@copa2026.app`),
+      foldICS(`SUMMARY:${escapeICS(j.Titulo)}`),
+      foldICS(`DTSTART:${toICSDate(j.DataHora)}`),
+      foldICS(`DTEND:${toICSDate(addHours(j.DataHora, 2))}`),
+      foldICS(`LOCATION:${escapeICS(j.Estadio)}`),
+      foldICS(`DESCRIPTION:${escapeICS(j.Descricao)}`),
+      'END:VEVENT'
+    )
+  }
+  lines.push('END:VCALENDAR')
+  return lines.join('\r\n')
 }
-lines.push('END:VCALENDAR')
 
-const dest = join(__dirname, '../public/copa26.ics')
-writeFileSync(dest, lines.join('\r\n'))
-console.log(`✓ copa26.ics gerado com ${events.length} eventos → public/copa26.ics`)
+const all    = data.jogos
+const brasil = data.jogos.filter(j => j.Pais1.includes('Brasil') || j.Pais2.includes('Brasil'))
+
+const dest = join(__dirname, '../public')
+writeFileSync(join(dest, 'copa26.ics'),        buildICS(all,    'Copa26'))
+writeFileSync(join(dest, 'copa26-brasil.ics'), buildICS(brasil, 'Brasil 2026'))
+
+console.log(`✓ copa26.ics        — ${all.length} jogos`)
+console.log(`✓ copa26-brasil.ics — ${brasil.length} jogos`)

@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:P1W
 X-PUBLISHED-TTL:P1W
 BEGIN:VEVENT
 UID:wc26-1@copa2026.app
-SUMMARY:🇲🇽 México v 🇿🇦 África do Sul
+SUMMARY:México 🇲🇽 v 🇿🇦 África do Sul
 DTSTART:20260611T190000Z
 DTEND:20260611T210000Z
 LOCATION:Estádio Azteca — Cidade do México
@@ -24,7 +24,7 @@ DESCRIPTION:Pela terceira vez o México sedia uma Copa\, e nas duas anterior
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-2@copa2026.app
-SUMMARY:🇰🇷 Coreia do Sul v 🇨🇿 República Tcheca
+SUMMARY:Coreia do Sul 🇰🇷 v 🇨🇿 República Tcheca
 DTSTART:20260612T020000Z
 DTEND:20260612T040000Z
 LOCATION:Estádio Akron — Guadalajara
@@ -39,7 +39,7 @@ DESCRIPTION:A Coreia do Sul guarda como joia o quarto lugar de 2002\, em ca
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-3@copa2026.app
-SUMMARY:🇨🇦 Canadá v 🇧🇦 Bósnia e Herzegovina
+SUMMARY:Canadá 🇨🇦 v 🇧🇦 Bósnia e Herzegovina
 DTSTART:20260612T190000Z
 DTEND:20260612T210000Z
 LOCATION:BMO Field — Toronto
@@ -53,7 +53,7 @@ DESCRIPTION:O Canadá voltou às Copas em 2022 depois de 36 anos e agora joga
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-4@copa2026.app
-SUMMARY:🇺🇸 Estados Unidos v 🇵🇾 Paraguai
+SUMMARY:Estados Unidos 🇺🇸 v 🇵🇾 Paraguai
 DTSTART:20260613T010000Z
 DTEND:20260613T030000Z
 LOCATION:SoFi Stadium — Los Angeles
@@ -68,7 +68,7 @@ DESCRIPTION:Os Estados Unidos foram semifinalistas já na primeiríssima Copa
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-5@copa2026.app
-SUMMARY:🇦🇺 Austrália v 🇹🇷 Turquia
+SUMMARY:Austrália 🇦🇺 v 🇹🇷 Turquia
 DTSTART:20260613T040000Z
 DTEND:20260613T060000Z
 LOCATION:BC Place — Vancouver
@@ -82,7 +82,7 @@ DESCRIPTION:A Austrália migrou da Oceania para a Ásia justamente para jogar
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-6@copa2026.app
-SUMMARY:🇶🇦 Catar v 🇨🇭 Suíça
+SUMMARY:Catar 🇶🇦 v 🇨🇭 Suíça
 DTSTART:20260613T190000Z
 DTEND:20260613T210000Z
 LOCATION:Levi's Stadium — San Francisco
@@ -96,7 +96,7 @@ DESCRIPTION:O Catar foi o anfitrião de 2022 e também o único dono da casa a
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-7@copa2026.app
-SUMMARY:🇧🇷 Brasil v 🇲🇦 Marrocos
+SUMMARY:Brasil 🇧🇷 v 🇲🇦 Marrocos
 DTSTART:20260613T220000Z
 DTEND:20260614T000000Z
 LOCATION:MetLife Stadium — Nova York/Nova Jersey
@@ -109,7 +109,7 @@ DESCRIPTION:O Brasil é o único pentacampeão do mundo e o único país a dispu
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-8@copa2026.app
-SUMMARY:🇭🇹 Haiti v 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Escócia
+SUMMARY:Haiti 🇭🇹 v 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Escócia
 DTSTART:20260614T010000Z
 DTEND:20260614T030000Z
 LOCATION:Gillette Stadium — Boston
@@ -123,7 +123,7 @@ DESCRIPTION:O Haiti volta a uma Copa do Mundo depois de 52 anos — sua única
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-9@copa2026.app
-SUMMARY:🇩🇪 Alemanha v 🇨🇼 Curaçao
+SUMMARY:Alemanha 🇩🇪 v 🇨🇼 Curaçao
 DTSTART:20260614T170000Z
 DTEND:20260614T190000Z
 LOCATION:NRG Stadium — Houston
@@ -137,7 +137,7 @@ DESCRIPTION:A Alemanha é tetracampeã mundial e máquina de chegar a semifina
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-10@copa2026.app
-SUMMARY:🇳🇱 Holanda v 🇯🇵 Japão
+SUMMARY:Holanda 🇳🇱 v 🇯🇵 Japão
 DTSTART:20260614T200000Z
 DTEND:20260614T220000Z
 LOCATION:AT&T Stadium — Dallas
@@ -151,7 +151,7 @@ DESCRIPTION:A Holanda é a melhor seleção que nunca foi campeã\, com três vi
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-11@copa2026.app
-SUMMARY:🇨🇮 Costa do Marfim v 🇪🇨 Equador
+SUMMARY:Costa do Marfim 🇨🇮 v 🇪🇨 Equador
 DTSTART:20260614T230000Z
 DTEND:20260615T010000Z
 LOCATION:Lincoln Financial Field — Filadélfia
@@ -165,7 +165,7 @@ DESCRIPTION:A Costa do Marfim já teve a geração de ouro de Drogba sem passa
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-12@copa2026.app
-SUMMARY:🇸🇪 Suécia v 🇹🇳 Tunísia
+SUMMARY:Suécia 🇸🇪 v 🇹🇳 Tunísia
 DTSTART:20260615T020000Z
 DTEND:20260615T040000Z
 LOCATION:Estádio BBVA — Monterrey
@@ -179,7 +179,7 @@ DESCRIPTION:A Suécia foi vice-campeã em casa em 1958\, na Copa em que um jo
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-13@copa2026.app
-SUMMARY:🇪🇸 Espanha v 🇨🇻 Cabo Verde
+SUMMARY:Espanha 🇪🇸 v 🇨🇻 Cabo Verde
 DTSTART:20260615T160000Z
 DTEND:20260615T180000Z
 LOCATION:Mercedes-Benz Stadium — Atlanta
@@ -193,7 +193,7 @@ DESCRIPTION:A Espanha é campeã mundial de 2010 e exportadora do estilo de p
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-14@copa2026.app
-SUMMARY:🇧🇪 Bélgica v 🇪🇬 Egito
+SUMMARY:Bélgica 🇧🇪 v 🇪🇬 Egito
 DTSTART:20260615T190000Z
 DTEND:20260615T210000Z
 LOCATION:Lumen Field — Seattle
@@ -207,7 +207,7 @@ DESCRIPTION:A Bélgica viveu sua 'geração de ouro' e chegou ao terceiro luga
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-15@copa2026.app
-SUMMARY:🇸🇦 Arábia Saudita v 🇺🇾 Uruguai
+SUMMARY:Arábia Saudita 🇸🇦 v 🇺🇾 Uruguai
 DTSTART:20260615T220000Z
 DTEND:20260616T000000Z
 LOCATION:Hard Rock Stadium — Miami
@@ -220,7 +220,7 @@ DESCRIPTION:A Arábia Saudita protagonizou uma das maiores zebras da históri
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-16@copa2026.app
-SUMMARY:🇮🇷 Irã v 🇳🇿 Nova Zelândia
+SUMMARY:Irã 🇮🇷 v 🇳🇿 Nova Zelândia
 DTSTART:20260616T010000Z
 DTEND:20260616T030000Z
 LOCATION:SoFi Stadium — Los Angeles
@@ -234,7 +234,7 @@ DESCRIPTION:O Irã é uma das seleções asiáticas mais constantes\, mas ainda
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-17@copa2026.app
-SUMMARY:🇦🇷 Argentina v 🇩🇿 Argélia
+SUMMARY:Argentina 🇦🇷 v 🇩🇿 Argélia
 DTSTART:20260616T170000Z
 DTEND:20260616T190000Z
 LOCATION:Arrowhead Stadium — Kansas City
@@ -248,7 +248,7 @@ DESCRIPTION:A Argentina chega como atual campeã mundial\, com três títulos
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-18@copa2026.app
-SUMMARY:🇫🇷 França v 🇸🇳 Senegal
+SUMMARY:França 🇫🇷 v 🇸🇳 Senegal
 DTSTART:20260616T190000Z
 DTEND:20260616T210000Z
 LOCATION:MetLife Stadium — Nova York/Nova Jersey
@@ -261,7 +261,7 @@ DESCRIPTION:A França é bicampeã (1998 e 2018) e finalista em 2022 — uma das
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-19@copa2026.app
-SUMMARY:🇮🇶 Iraque v 🇳🇴 Noruega
+SUMMARY:Iraque 🇮🇶 v 🇳🇴 Noruega
 DTSTART:20260616T220000Z
 DTEND:20260617T000000Z
 LOCATION:Gillette Stadium — Boston
@@ -275,7 +275,7 @@ DESCRIPTION:O Iraque volta a uma Copa do Mundo após 40 anos — sua única apa
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-20@copa2026.app
-SUMMARY:🇦🇹 Áustria v 🇯🇴 Jordânia
+SUMMARY:Áustria 🇦🇹 v 🇯🇴 Jordânia
 DTSTART:20260617T040000Z
 DTEND:20260617T060000Z
 LOCATION:Levi's Stadium — San Francisco
@@ -288,7 +288,7 @@ DESCRIPTION:A Áustria volta a uma Copa após 28 anos\, relembrando o quarto
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-21@copa2026.app
-SUMMARY:🇵🇹 Portugal v 🇨🇩 RD Congo
+SUMMARY:Portugal 🇵🇹 v 🇨🇩 RD Congo
 DTSTART:20260617T170000Z
 DTEND:20260617T190000Z
 LOCATION:NRG Stadium — Houston
@@ -302,7 +302,7 @@ DESCRIPTION:Portugal tem como auge o terceiro lugar de 1966\, embalado por
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-22@copa2026.app
-SUMMARY:🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra v 🇭🇷 Croácia
+SUMMARY:Inglaterra 🏴󠁧󠁢󠁥󠁮󠁧󠁿 v 🇭🇷 Croácia
 DTSTART:20260617T200000Z
 DTEND:20260617T220000Z
 LOCATION:AT&T Stadium — Dallas
@@ -316,7 +316,7 @@ DESCRIPTION:A Inglaterra é campeã de 1966 em casa e vive a maior expectativ
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-23@copa2026.app
-SUMMARY:🇬🇭 Gana v 🇵🇦 Panamá
+SUMMARY:Gana 🇬🇭 v 🇵🇦 Panamá
 DTSTART:20260617T230000Z
 DTEND:20260618T010000Z
 LOCATION:BMO Field — Toronto
@@ -330,7 +330,7 @@ DESCRIPTION:Gana protagonizou um dos jogos mais dramáticos da história ao p
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-24@copa2026.app
-SUMMARY:🇺🇿 Uzbequistão v 🇨🇴 Colômbia
+SUMMARY:Uzbequistão 🇺🇿 v 🇨🇴 Colômbia
 DTSTART:20260618T020000Z
 DTEND:20260618T040000Z
 LOCATION:Estádio Azteca — Cidade do México
@@ -344,7 +344,7 @@ DESCRIPTION:O Uzbequistão faz sua estreia histórica em Copas do Mundo\, fin
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-25@copa2026.app
-SUMMARY:🇨🇿 República Tcheca v 🇿🇦 África do Sul
+SUMMARY:República Tcheca 🇨🇿 v 🇿🇦 África do Sul
 DTSTART:20260618T160000Z
 DTEND:20260618T180000Z
 LOCATION:Mercedes-Benz Stadium — Atlanta
@@ -359,7 +359,7 @@ DESCRIPTION:A herança tcheca remonta à Tchecoslováquia\, duas vezes vice-ca
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-26@copa2026.app
-SUMMARY:🇨🇭 Suíça v 🇧🇦 Bósnia e Herzegovina
+SUMMARY:Suíça 🇨🇭 v 🇧🇦 Bósnia e Herzegovina
 DTSTART:20260618T190000Z
 DTEND:20260618T210000Z
 LOCATION:SoFi Stadium — Los Angeles
@@ -373,7 +373,7 @@ DESCRIPTION:A Suíça é sinônimo de organização tática e classificações t
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-27@copa2026.app
-SUMMARY:🇨🇦 Canadá v 🇶🇦 Catar
+SUMMARY:Canadá 🇨🇦 v 🇶🇦 Catar
 DTSTART:20260618T220000Z
 DTEND:20260619T000000Z
 LOCATION:BC Place — Vancouver
@@ -386,7 +386,7 @@ DESCRIPTION:Donos da casa\, os canadenses ainda perseguem a primeira vitóri
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-28@copa2026.app
-SUMMARY:🇲🇽 México v 🇰🇷 Coreia do Sul
+SUMMARY:México 🇲🇽 v 🇰🇷 Coreia do Sul
 DTSTART:20260619T010000Z
 DTEND:20260619T030000Z
 LOCATION:Estádio Akron — Guadalajara
@@ -400,7 +400,7 @@ DESCRIPTION:O México é dono de uma marca curiosa: classifica-se quase sempr
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-29@copa2026.app
-SUMMARY:🇹🇷 Turquia v 🇵🇾 Paraguai
+SUMMARY:Turquia 🇹🇷 v 🇵🇾 Paraguai
 DTSTART:20260619T040000Z
 DTEND:20260619T060000Z
 LOCATION:Levi's Stadium — San Francisco
@@ -414,7 +414,7 @@ DESCRIPTION:A Turquia revive a memória do terceiro lugar de 2002\, sua maio
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-30@copa2026.app
-SUMMARY:🇺🇸 Estados Unidos v 🇦🇺 Austrália
+SUMMARY:Estados Unidos 🇺🇸 v 🇦🇺 Austrália
 DTSTART:20260619T190000Z
 DTEND:20260619T210000Z
 LOCATION:Lumen Field — Seattle
@@ -427,7 +427,7 @@ DESCRIPTION:Os EUA\, semifinalistas em 1930\, querem aproveitar o fator cas
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-31@copa2026.app
-SUMMARY:🏴󠁧󠁢󠁳󠁣󠁴󠁿 Escócia v 🇲🇦 Marrocos
+SUMMARY:Escócia 🏴󠁧󠁢󠁳󠁣󠁴󠁿 v 🇲🇦 Marrocos
 DTSTART:20260619T220000Z
 DTEND:20260620T000000Z
 LOCATION:Gillette Stadium — Boston
@@ -441,7 +441,7 @@ DESCRIPTION:A Escócia tem o triste recorde de oito Copas disputadas sem nun
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-32@copa2026.app
-SUMMARY:🇧🇷 Brasil v 🇭🇹 Haiti
+SUMMARY:Brasil 🇧🇷 v 🇭🇹 Haiti
 DTSTART:20260620T010000Z
 DTEND:20260620T030000Z
 LOCATION:Lincoln Financial Field — Filadélfia
@@ -455,7 +455,7 @@ DESCRIPTION:O Brasil\, único pentacampeão\, mede forças com um Haiti que re
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-33@copa2026.app
-SUMMARY:🇳🇱 Holanda v 🇸🇪 Suécia
+SUMMARY:Holanda 🇳🇱 v 🇸🇪 Suécia
 DTSTART:20260620T170000Z
 DTEND:20260620T190000Z
 LOCATION:NRG Stadium — Houston
@@ -469,7 +469,7 @@ DESCRIPTION:A Holanda é a maior vice-campeã da história\, com três finais p
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-34@copa2026.app
-SUMMARY:🇩🇪 Alemanha v 🇨🇮 Costa do Marfim
+SUMMARY:Alemanha 🇩🇪 v 🇨🇮 Costa do Marfim
 DTSTART:20260620T200000Z
 DTEND:20260620T220000Z
 LOCATION:BMO Field — Toronto
@@ -483,7 +483,7 @@ DESCRIPTION:A Alemanha tetracampeã encara uma Costa do Marfim que historica
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-35@copa2026.app
-SUMMARY:🇪🇨 Equador v 🇨🇼 Curaçao
+SUMMARY:Equador 🇪🇨 v 🇨🇼 Curaçao
 DTSTART:20260621T000000Z
 DTEND:20260621T020000Z
 LOCATION:Arrowhead Stadium — Kansas City
@@ -497,7 +497,7 @@ DESCRIPTION:O Equador\, especialista em jogar na altitude\, mede forças com
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-36@copa2026.app
-SUMMARY:🇹🇳 Tunísia v 🇯🇵 Japão
+SUMMARY:Tunísia 🇹🇳 v 🇯🇵 Japão
 DTSTART:20260621T040000Z
 DTEND:20260621T060000Z
 LOCATION:Estádio BBVA — Monterrey
@@ -511,7 +511,7 @@ DESCRIPTION:A Tunísia busca o feito inédito de passar da fase de grupos\, e
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-37@copa2026.app
-SUMMARY:🇪🇸 Espanha v 🇸🇦 Arábia Saudita
+SUMMARY:Espanha 🇪🇸 v 🇸🇦 Arábia Saudita
 DTSTART:20260621T160000Z
 DTEND:20260621T180000Z
 LOCATION:Mercedes-Benz Stadium — Atlanta
@@ -525,7 +525,7 @@ DESCRIPTION:A Espanha campeã de 2010 enfrenta a Arábia Saudita\, autora da
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-38@copa2026.app
-SUMMARY:🇧🇪 Bélgica v 🇮🇷 Irã
+SUMMARY:Bélgica 🇧🇪 v 🇮🇷 Irã
 DTSTART:20260621T190000Z
 DTEND:20260621T210000Z
 LOCATION:SoFi Stadium — Los Angeles
@@ -539,7 +539,7 @@ DESCRIPTION:A Bélgica da 'geração de ouro' chegou ao pódio em 2018\, mas ai
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-39@copa2026.app
-SUMMARY:🇺🇾 Uruguai v 🇨🇻 Cabo Verde
+SUMMARY:Uruguai 🇺🇾 v 🇨🇻 Cabo Verde
 DTSTART:20260621T220000Z
 DTEND:20260622T000000Z
 LOCATION:Hard Rock Stadium — Miami
@@ -553,7 +553,7 @@ DESCRIPTION:O Uruguai bicampeão e dono do 'Maracanazo' encara a estreante C
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-40@copa2026.app
-SUMMARY:🇳🇿 Nova Zelândia v 🇪🇬 Egito
+SUMMARY:Nova Zelândia 🇳🇿 v 🇪🇬 Egito
 DTSTART:20260622T010000Z
 DTEND:20260622T030000Z
 LOCATION:BC Place — Vancouver
@@ -567,7 +567,7 @@ DESCRIPTION:A Nova Zelândia ostenta o curioso título de ter voltado invicta
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-41@copa2026.app
-SUMMARY:🇦🇷 Argentina v 🇦🇹 Áustria
+SUMMARY:Argentina 🇦🇷 v 🇦🇹 Áustria
 DTSTART:20260622T170000Z
 DTEND:20260622T190000Z
 LOCATION:AT&T Stadium — Dallas
@@ -581,7 +581,7 @@ DESCRIPTION:A Argentina\, atual campeã do mundo\, mede forças com uma Áustr
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-42@copa2026.app
-SUMMARY:🇫🇷 França v 🇮🇶 Iraque
+SUMMARY:França 🇫🇷 v 🇮🇶 Iraque
 DTSTART:20260622T210000Z
 DTEND:20260622T230000Z
 LOCATION:Lincoln Financial Field — Filadélfia
@@ -594,7 +594,7 @@ DESCRIPTION:A França bicampeã e finalista recente enfrenta um Iraque que re
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-43@copa2026.app
-SUMMARY:🇳🇴 Noruega v 🇸🇳 Senegal
+SUMMARY:Noruega 🇳🇴 v 🇸🇳 Senegal
 DTSTART:20260623T000000Z
 DTEND:20260623T020000Z
 LOCATION:MetLife Stadium — Nova York/Nova Jersey
@@ -607,7 +607,7 @@ DESCRIPTION:A Noruega volta às Copas após mais de vinte anos\, apoiada em u
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-44@copa2026.app
-SUMMARY:🇯🇴 Jordânia v 🇩🇿 Argélia
+SUMMARY:Jordânia 🇯🇴 v 🇩🇿 Argélia
 DTSTART:20260623T030000Z
 DTEND:20260623T050000Z
 LOCATION:Levi's Stadium — San Francisco
@@ -621,7 +621,7 @@ DESCRIPTION:A estreante Jordânia encara a Argélia\, que tem nas oitavas de
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-45@copa2026.app
-SUMMARY:🇵🇹 Portugal v 🇺🇿 Uzbequistão
+SUMMARY:Portugal 🇵🇹 v 🇺🇿 Uzbequistão
 DTSTART:20260623T170000Z
 DTEND:20260623T190000Z
 LOCATION:NRG Stadium — Houston
@@ -634,7 +634,7 @@ DESCRIPTION:Portugal\, terceiro lugar em 1966 e potência recente\, enfrenta
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-46@copa2026.app
-SUMMARY:🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra v 🇬🇭 Gana
+SUMMARY:Inglaterra 🏴󠁧󠁢󠁥󠁮󠁧󠁿 v 🇬🇭 Gana
 DTSTART:20260623T200000Z
 DTEND:20260623T220000Z
 LOCATION:Gillette Stadium — Boston
@@ -647,7 +647,7 @@ DESCRIPTION:A Inglaterra campeã de 1966 encara Gana\, que parou nas quartas
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-47@copa2026.app
-SUMMARY:🇵🇦 Panamá v 🇭🇷 Croácia
+SUMMARY:Panamá 🇵🇦 v 🇭🇷 Croácia
 DTSTART:20260623T230000Z
 DTEND:20260624T010000Z
 LOCATION:BMO Field — Toronto
@@ -660,7 +660,7 @@ DESCRIPTION:O Panamá\, que estreou em 2018 chorando de emoção\, mede forças
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-48@copa2026.app
-SUMMARY:🇨🇴 Colômbia v 🇨🇩 RD Congo
+SUMMARY:Colômbia 🇨🇴 v 🇨🇩 RD Congo
 DTSTART:20260624T020000Z
 DTEND:20260624T040000Z
 LOCATION:Estádio Akron — Guadalajara
@@ -674,7 +674,7 @@ DESCRIPTION:A Colômbia\, que brilhou nas quartas de 2014\, encara a RD Cong
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-49@copa2026.app
-SUMMARY:🇨🇭 Suíça v 🇨🇦 Canadá
+SUMMARY:Suíça 🇨🇭 v 🇨🇦 Canadá
 DTSTART:20260624T190000Z
 DTEND:20260624T210000Z
 LOCATION:BC Place — Vancouver
@@ -687,7 +687,7 @@ DESCRIPTION:A Suíça\, sempre organizada\, encara um Canadá que joga em casa
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-50@copa2026.app
-SUMMARY:🇧🇦 Bósnia e Herzegovina v 🇶🇦 Catar
+SUMMARY:Bósnia e Herzegovina 🇧🇦 v 🇶🇦 Catar
 DTSTART:20260624T190000Z
 DTEND:20260624T210000Z
 LOCATION:Lumen Field — Seattle
@@ -700,7 +700,7 @@ DESCRIPTION:A Bósnia\, que estreou em 2014\, encara um Catar em busca de re
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-51@copa2026.app
-SUMMARY:🏴󠁧󠁢󠁳󠁣󠁴󠁿 Escócia v 🇧🇷 Brasil
+SUMMARY:Escócia 🏴󠁧󠁢󠁳󠁣󠁴󠁿 v 🇧🇷 Brasil
 DTSTART:20260624T220000Z
 DTEND:20260625T000000Z
 LOCATION:Hard Rock Stadium — Miami
@@ -713,7 +713,7 @@ DESCRIPTION:A Escócia\, freguesa da primeira fase em oito Copas\, encara o
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-52@copa2026.app
-SUMMARY:🇲🇦 Marrocos v 🇭🇹 Haiti
+SUMMARY:Marrocos 🇲🇦 v 🇭🇹 Haiti
 DTSTART:20260624T220000Z
 DTEND:20260625T000000Z
 LOCATION:Mercedes-Benz Stadium — Atlanta
@@ -727,7 +727,7 @@ DESCRIPTION:O Marrocos\, semifinalista histórico em 2022\, encara um Haiti
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-53@copa2026.app
-SUMMARY:🇨🇿 República Tcheca v 🇲🇽 México
+SUMMARY:República Tcheca 🇨🇿 v 🇲🇽 México
 DTSTART:20260625T010000Z
 DTEND:20260625T030000Z
 LOCATION:Estádio Azteca — Cidade do México
@@ -740,7 +740,7 @@ DESCRIPTION:A herança tcheca vem da Tchecoslováquia\, duas vezes vice-campe
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-54@copa2026.app
-SUMMARY:🇿🇦 África do Sul v 🇰🇷 Coreia do Sul
+SUMMARY:África do Sul 🇿🇦 v 🇰🇷 Coreia do Sul
 DTSTART:20260625T010000Z
 DTEND:20260625T030000Z
 LOCATION:Estádio BBVA — Monterrey
@@ -753,7 +753,7 @@ DESCRIPTION:A África do Sul\, primeira sede africana em 2010\, encara uma C
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-55@copa2026.app
-SUMMARY:🇪🇨 Equador v 🇩🇪 Alemanha
+SUMMARY:Equador 🇪🇨 v 🇩🇪 Alemanha
 DTSTART:20260625T200000Z
 DTEND:20260625T220000Z
 LOCATION:MetLife Stadium — Nova York/Nova Jersey
@@ -766,7 +766,7 @@ DESCRIPTION:O Equador\, mestre dos jogos em altitude\, encara a Alemanha te
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-56@copa2026.app
-SUMMARY:🇨🇼 Curaçao v 🇨🇮 Costa do Marfim
+SUMMARY:Curaçao 🇨🇼 v 🇨🇮 Costa do Marfim
 DTSTART:20260625T200000Z
 DTEND:20260625T220000Z
 LOCATION:Lincoln Financial Field — Filadélfia
@@ -779,7 +779,7 @@ DESCRIPTION:A estreante Curaçao\, uma das menores nações já vistas em Copas
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-57@copa2026.app
-SUMMARY:🇯🇵 Japão v 🇸🇪 Suécia
+SUMMARY:Japão 🇯🇵 v 🇸🇪 Suécia
 DTSTART:20260625T230000Z
 DTEND:20260626T010000Z
 LOCATION:AT&T Stadium — Dallas
@@ -792,7 +792,7 @@ DESCRIPTION:O Japão\, matador de gigantes em 2022\, encara a Suécia\, vice-
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-58@copa2026.app
-SUMMARY:🇹🇳 Tunísia v 🇳🇱 Holanda
+SUMMARY:Tunísia 🇹🇳 v 🇳🇱 Holanda
 DTSTART:20260625T230000Z
 DTEND:20260626T010000Z
 LOCATION:Arrowhead Stadium — Kansas City
@@ -805,7 +805,7 @@ DESCRIPTION:A Tunísia\, em busca do inédito avanço de fase\, encara a Holan
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-59@copa2026.app
-SUMMARY:🇹🇷 Turquia v 🇺🇸 Estados Unidos
+SUMMARY:Turquia 🇹🇷 v 🇺🇸 Estados Unidos
 DTSTART:20260626T020000Z
 DTEND:20260626T040000Z
 LOCATION:SoFi Stadium — Los Angeles
@@ -818,7 +818,7 @@ DESCRIPTION:A Turquia\, terceiro lugar em 2002\, encara os anfitriões Estad
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-60@copa2026.app
-SUMMARY:🇵🇾 Paraguai v 🇦🇺 Austrália
+SUMMARY:Paraguai 🇵🇾 v 🇦🇺 Austrália
 DTSTART:20260626T020000Z
 DTEND:20260626T040000Z
 LOCATION:Levi's Stadium — San Francisco
@@ -831,7 +831,7 @@ DESCRIPTION:O Paraguai\, que foi às quartas em 2010\, encara uma Austrália
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-61@copa2026.app
-SUMMARY:🇳🇴 Noruega v 🇫🇷 França
+SUMMARY:Noruega 🇳🇴 v 🇫🇷 França
 DTSTART:20260626T190000Z
 DTEND:20260626T210000Z
 LOCATION:Gillette Stadium — Boston
@@ -844,7 +844,7 @@ DESCRIPTION:A Noruega\, de volta após mais de duas décadas\, encara a Franç
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-62@copa2026.app
-SUMMARY:🇸🇳 Senegal v 🇮🇶 Iraque
+SUMMARY:Senegal 🇸🇳 v 🇮🇶 Iraque
 DTSTART:20260626T190000Z
 DTEND:20260626T210000Z
 LOCATION:BMO Field — Toronto
@@ -857,7 +857,7 @@ DESCRIPTION:O Senegal\, que estreou batendo a França campeã em 2002\, encar
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-63@copa2026.app
-SUMMARY:🇨🇻 Cabo Verde v 🇸🇦 Arábia Saudita
+SUMMARY:Cabo Verde 🇨🇻 v 🇸🇦 Arábia Saudita
 DTSTART:20260627T000000Z
 DTEND:20260627T020000Z
 LOCATION:NRG Stadium — Houston
@@ -870,7 +870,7 @@ DESCRIPTION:A estreante Cabo Verde encara a Arábia Saudita\, autora da zebr
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-64@copa2026.app
-SUMMARY:🇺🇾 Uruguai v 🇪🇸 Espanha
+SUMMARY:Uruguai 🇺🇾 v 🇪🇸 Espanha
 DTSTART:20260627T000000Z
 DTEND:20260627T020000Z
 LOCATION:Estádio Akron — Guadalajara
@@ -883,7 +883,7 @@ DESCRIPTION:O Uruguai bicampeão e dono do 'Maracanazo' encara a Espanha cam
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-65@copa2026.app
-SUMMARY:🇪🇬 Egito v 🇮🇷 Irã
+SUMMARY:Egito 🇪🇬 v 🇮🇷 Irã
 DTSTART:20260627T030000Z
 DTEND:20260627T050000Z
 LOCATION:Lumen Field — Seattle
@@ -896,7 +896,7 @@ DESCRIPTION:O Egito\, potência continental em clubes\, encara um Irã regula
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-66@copa2026.app
-SUMMARY:🇳🇿 Nova Zelândia v 🇧🇪 Bélgica
+SUMMARY:Nova Zelândia 🇳🇿 v 🇧🇪 Bélgica
 DTSTART:20260627T030000Z
 DTEND:20260627T050000Z
 LOCATION:BC Place — Vancouver
@@ -909,7 +909,7 @@ DESCRIPTION:A Nova Zelândia\, invicta em 2010 mesmo eliminada\, encara a Bé
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-67@copa2026.app
-SUMMARY:🇵🇦 Panamá v 🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra
+SUMMARY:Panamá 🇵🇦 v 🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra
 DTSTART:20260627T210000Z
 DTEND:20260627T230000Z
 LOCATION:MetLife Stadium — Nova York/Nova Jersey
@@ -922,7 +922,7 @@ DESCRIPTION:O Panamá\, estreante emocionado em 2018\, encara a Inglaterra c
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-68@copa2026.app
-SUMMARY:🇭🇷 Croácia v 🇬🇭 Gana
+SUMMARY:Croácia 🇭🇷 v 🇬🇭 Gana
 DTSTART:20260627T210000Z
 DTEND:20260627T230000Z
 LOCATION:Lincoln Financial Field — Filadélfia
@@ -935,7 +935,7 @@ DESCRIPTION:A Croácia\, vice em 2018 e terceira em 2022\, encara Gana\, que
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-69@copa2026.app
-SUMMARY:🇨🇴 Colômbia v 🇵🇹 Portugal
+SUMMARY:Colômbia 🇨🇴 v 🇵🇹 Portugal
 DTSTART:20260627T233000Z
 DTEND:20260628T013000Z
 LOCATION:Hard Rock Stadium — Miami
@@ -948,7 +948,7 @@ DESCRIPTION:A Colômbia\, que brilhou nas quartas de 2014\, encara um Portug
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-70@copa2026.app
-SUMMARY:🇨🇩 RD Congo v 🇺🇿 Uzbequistão
+SUMMARY:RD Congo 🇨🇩 v 🇺🇿 Uzbequistão
 DTSTART:20260627T233000Z
 DTEND:20260628T013000Z
 LOCATION:Mercedes-Benz Stadium — Atlanta
@@ -961,7 +961,7 @@ DESCRIPTION:A RD Congo\, de volta às Copas pela primeira vez desde os tempo
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-71@copa2026.app
-SUMMARY:🇩🇿 Argélia v 🇦🇹 Áustria
+SUMMARY:Argélia 🇩🇿 v 🇦🇹 Áustria
 DTSTART:20260628T020000Z
 DTEND:20260628T040000Z
 LOCATION:Arrowhead Stadium — Kansas City
@@ -974,7 +974,7 @@ DESCRIPTION:A Argélia\, que segurou a Alemanha campeã em 2014\, encara uma
 END:VEVENT
 BEGIN:VEVENT
 UID:wc26-72@copa2026.app
-SUMMARY:🇯🇴 Jordânia v 🇦🇷 Argentina
+SUMMARY:Jordânia 🇯🇴 v 🇦🇷 Argentina
 DTSTART:20260628T020000Z
 DTEND:20260628T040000Z
 LOCATION:AT&T Stadium — Dallas
