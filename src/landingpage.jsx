@@ -5,18 +5,6 @@ import './App.css'
 function App() {
   return (
     <>
-    <nav className="navbar">
-      <div className="navbar__inner">
-        <div className="navbar__brand">
-          <img src={logo} alt="Jogos 2026" className="navbar__logo" />
-          <span className="navbar__title">Jogos <strong>2026</strong></span>
-        </div>
-        <button className="navbar__cta" onClick={openCalendarModal}>
-          + Adicionar na agenda
-        </button>
-      </div>
-    </nav>
-
     <header className="header--wc26">
       <div className="logo" />
       <img className="bg-video" src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3bmplcXRlM3hpcmV0ejN3b3d3MmozYmRveDBndzYydGltbGpjem50aCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/TDTDXl9c9SDdSVPCLn/giphy.gif"/>
