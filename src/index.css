@@ -13,13 +13,74 @@
 }
 
 body {
-  background: var(--yellow-br);
+  background: var(--white-br);
   overflow-x: hidden;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--blue-br);
+  border-bottom: 4px solid var(--yellow-br);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 24px;
+}
+
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar__logo {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+.navbar__title {
+  color: var(--white-br);
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.navbar__title strong {
+  font-weight: 900;
+  color: var(--yellow-br);
+}
+
+.navbar__cta {
+  background: var(--yellow-br);
+  color: var(--blue-br);
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.navbar__cta:hover {
+  background: var(--green-br);
+  color: var(--white-br);
 }
 
 .header--wc26 {
   display: grid;
-  width: 70vw;
   height: 70vh;
   margin: 0 auto;
   overflow: hidden;
